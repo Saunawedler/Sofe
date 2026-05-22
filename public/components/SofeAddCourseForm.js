@@ -12,15 +12,22 @@ class SofeAddCourseForm extends HTMLElement {
         form {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 1.2rem;
         }
-        input, textarea {
+        label {
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: -0.8rem;
+        }
+        input, textarea, select {
             padding: 0.8rem;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             font-size: 1rem;
             background-color: var(--surface-color);
             color: var(--text-color);
+            width: 100%;
+            box-sizing: border-box;
         }
         button {
             padding: 1rem;
@@ -42,90 +49,179 @@ class SofeAddCourseForm extends HTMLElement {
         .input-group {
           display: flex;
           gap: 1rem;
+          align-items: center;
         }
-        .input-group input {
+        .input-group input, .input-group select {
           width: 100%;
         }
-        #items-to-bring-container .input-group {
+        .dynamic-item-container .input-group {
           margin-bottom: 0.5rem;
         }
-        #items-to-bring-container .input-group:last-child {
-          margin-bottom: 0;
-        }
-        #add-item-to-bring {
+        .add-btn {
             background-color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            width: fit-content;
         }
-        #add-item-to-bring:hover {
+        .add-btn:hover {
             background-color: var(--secondary-color-hover);
         }
         h3 {
             color: var(--text-color);
         }
+        #custom-location {
+            display: none;
+            margin-top: 0.5rem;
+        }
       </style>
-      <form id="add-course-form">
-        <h3>Neuen Kurs hinzufügen</h3>
-        <input type="text" id="organizer" placeholder="Name des Veranstalters" required>
-        <input type="date" id="date" required>
+      <form id="add-item-form">
+        <h3>Neuen Programmpunkt hinzufügen</h3>
+
+        <label for="organizer">Name des Veranstalters</label>
+        <input type="text" id="organizer" required>
+
+        <label for="title">Überschrift des Angebots</label>
+        <input type="text" id="title" required>
+        
+        <label for="summary">Kurzzusammenfassung</label>
+        <textarea id="summary" rows="3" required></textarea>
+
+        <label for="description">Ausführliche Beschreibung (Optional)</label>
+        <textarea id="description" rows="5"></textarea>
+
+        <label>Datum und Uhrzeit</label>
         <div class="input-group">
+          <input type="date" id="date" required>
           <input type="time" id="time-from" required>
+          <span>bis</span>
           <input type="time" id="time-to" required>
         </div>
-        <input type="text" id="additional-dates" placeholder="Weitere Termine">
-        <input type="text" id="title" placeholder="Überschrift des Angebots" required>
-        <textarea id="summary" placeholder="Kurzzusammenfassung des Angebots" rows="3" required></textarea>
-        <textarea id="description" placeholder="Ausführliche Beschreibung (Optional)" rows="5"></textarea>
-        <div class="input-group">
-          <input type="number" id="min-participants" placeholder="Min. Teilnehmer" required>
-          <input type="number" id="max-participants" placeholder="Max. Teilnehmer" required>
+
+        <div id="additional-dates-container" class="dynamic-item-container">
+          <label>Weitere Termine (Optional)</label>
         </div>
+        <button type="button" id="add-additional-date" class="add-btn">+</button>
+
+        <label for="location">Ort</label>
+        <select id="location">
+          <option>Schwalldorf</option>
+          <option>Obernau</option>
+          <option>Bieringen</option>
+          <option>Bad Niedernau</option>
+          <option value="anderer">Anderer Ort</option>
+        </select>
+        <input type="text" id="custom-location" placeholder="Bitte anderen Ort angeben">
+
+        <label for="meeting-point">Treffpunkt</label>
+        <input type="text" id="meeting-point" required>
+
         <div class="input-group">
-          <input type="number" id="age-from" placeholder="Alter von" required>
-          <input type="number" id="age-to" placeholder="Alter bis" required>
+          <div>
+            <label for="min-participants">Min. Teilnehmer</label>
+            <input type="number" id="min-participants" required>
+          </div>
+          <div>
+            <label for="max-participants">Max. Teilnehmer</label>
+            <input type="number" id="max-participants" required>
+          </div>
         </div>
-        <input type="text" id="location" placeholder="Ort">
-        <input type="text" id="meeting-point" placeholder="Treffpunkt" required>
-        <input type="number" id="cost" placeholder="Kosten" required>
-        <div id="items-to-bring-container">
+
+        <div class="input-group">
+          <div>
+            <label for="age-from">Alter von</label>
+            <input type="number" id="age-from" required>
+          </div>
+          <div>
+            <label for="age-to">Alter bis</label>
+            <input type="number" id="age-to" required>
+          </div>
+        </div>
+
+        <label for="cost">Kosten in €</label>
+        <input type="number" id="cost" required>
+
+        <div id="items-to-bring-container" class="dynamic-item-container">
           <label>Was muss mitgebracht werden? (Optional)</label>
           <div class="input-group">
             <input type="text" class="item-to-bring" placeholder="z.B. Feste Schuhe">
           </div>
         </div>
-        <button type="button" id="add-item-to-bring">+</button>
-        <button type="submit">Kurs hinzufügen</button>
+        <button type="button" id="add-item-to-bring" class="add-btn">+</button>
+
+        <button type="submit">Programmpunkt hinzufügen</button>
         <div id="feedback"></div>
       </form>
     `;
   }
 
   connectedCallback() {
-    const form = this.shadowRoot.querySelector('#add-course-form');
+    const form = this.shadowRoot.querySelector('#add-item-form');
     const feedbackDiv = this.shadowRoot.querySelector('#feedback');
+
+    // --- Location Logic ---
+    const locationSelect = this.shadowRoot.querySelector('#location');
+    const customLocationInput = this.shadowRoot.querySelector('#custom-location');
+    locationSelect.addEventListener('change', () => {
+      customLocationInput.style.display = locationSelect.value === 'anderer' ? 'block' : 'none';
+    });
+
+    // --- Additional Dates Logic ---
+    const addDateButton = this.shadowRoot.querySelector('#add-additional-date');
+    const datesContainer = this.shadowRoot.querySelector('#additional-dates-container');
+    addDateButton.addEventListener('click', () => {
+      const newInputGroup = document.createElement('div');
+      newInputGroup.classList.add('input-group');
+      newInputGroup.innerHTML = `
+        <input type="date" class="additional-date" required>
+        <input type="time" class="additional-time-from" required>
+        <span>bis</span>
+        <input type="time" class="additional-time-to" required>
+      `;
+      datesContainer.appendChild(newInputGroup);
+    });
+
+    // --- Items to Bring Logic ---
     const addItemButton = this.shadowRoot.querySelector('#add-item-to-bring');
     const itemsToBringContainer = this.shadowRoot.querySelector('#items-to-bring-container');
-
     addItemButton.addEventListener('click', () => {
       const newInputGroup = document.createElement('div');
       newInputGroup.classList.add('input-group');
-      newInputGroup.innerHTML = `<input type="text" class="item-to-bring" placeholder="Weiterer Gegenstand">`;
+      newInputGroup.innerHTML = \`<input type="text" class="item-to-bring" placeholder="Weiterer Gegenstand">_INPUT_GROUP_HERE_
+      <button type="button" class="remove-item-btn">-</button>\`;
       itemsToBringContainer.appendChild(newInputGroup);
+      newInputGroup.querySelector('.remove-item-btn').addEventListener('click', () => {
+        newInputGroup.remove();
+      });
     });
 
+    // --- Form Submission ---
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const itemsToBring = [...this.shadowRoot.querySelectorAll('.item-to-bring')]
         .map(input => input.value.trim())
         .filter(item => item);
+      
+      const additionalDates = [...this.shadowRoot.querySelectorAll('#additional-dates-container .input-group')].map(group => ({
+          date: group.querySelector('.additional-date').value,
+          time: {
+              from: group.querySelector('.additional-time-from').value,
+              to: group.querySelector('.additional-time-to').value
+          }
+      }));
 
-      const courseData = {
+      let location = locationSelect.value;
+      if (location === 'anderer') {
+          location = customLocationInput.value.trim();
+      }
+
+      const itemData = {
         organizer: this.shadowRoot.querySelector('#organizer').value,
         date: this.shadowRoot.querySelector('#date').value,
         time: {
           from: this.shadowRoot.querySelector('#time-from').value,
           to: this.shadowRoot.querySelector('#time-to').value,
         },
-        additionalDates: this.shadowRoot.querySelector('#additional-dates').value,
+        additionalDates,
         title: this.shadowRoot.querySelector('#title').value,
         summary: this.shadowRoot.querySelector('#summary').value,
         description: this.shadowRoot.querySelector('#description').value,
@@ -137,20 +233,22 @@ class SofeAddCourseForm extends HTMLElement {
           from: this.shadowRoot.querySelector('#age-from').value,
           to: this.shadowRoot.querySelector('#age-to').value,
         },
-        location: this.shadowRoot.querySelector('#location').value,
+        location,
         meetingPoint: this.shadowRoot.querySelector('#meeting-point').value,
         cost: this.shadowRoot.querySelector('#cost').value,
         itemsToBring: itemsToBring,
       };
 
       try {
-        await addDoc(collection(db, 'activities'), courseData);
+        await addDoc(collection(db, 'activities'), itemData);
 
-        feedbackDiv.textContent = 'Kurs erfolgreich hinzugefügt!';
+        feedbackDiv.textContent = 'Programmpunkt erfolgreich hinzugefügt!';
         form.reset();
+        
         // Reset dynamic fields
-        const dynamicInputs = this.shadowRoot.querySelectorAll('#items-to-bring-container .input-group:not(:first-child)');
-        dynamicInputs.forEach(input => input.remove());
+        itemsToBringContainer.querySelectorAll('.input-group:not(:first-child)').forEach(el => el.remove());
+        datesContainer.querySelectorAll('.input-group').forEach(el => el.remove());
+        customLocationInput.style.display = 'none';
 
 
         setTimeout(() => {
@@ -160,7 +258,7 @@ class SofeAddCourseForm extends HTMLElement {
         this.dispatchEvent(new CustomEvent('course-added', { bubbles: true, composed: true }));
 
       } catch (error) {
-        console.error("Fehler beim Hinzufügen des Kurses: ", error);
+        console.error("Fehler beim Hinzufügen des Programmpunkts: ", error);
         feedbackDiv.textContent = 'Fehler beim Speichern. Bitte versuchen Sie es erneut.';
       }
     });
