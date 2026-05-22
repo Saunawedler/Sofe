@@ -4,7 +4,7 @@ import { firebaseConfig } from './firebase-config.js';
 
 // Firebase initialisieren
 const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+export const db = getFirestore(app); // Export db
 
 // Web Components importieren
 import './components/SofeApp.js';
@@ -15,6 +15,7 @@ import './components/SofeCourseItem.js';
 import './components/SofeAdminView.js'; // Admin-Ansicht importieren
 
 const mainContent = document.getElementById('main-content');
+let adminAccessGranted = false; // Flag to track admin access
 
 // Funktion zum Abrufen und Anzeigen der Kurse
 async function fetchAndDisplayCourses(container) {
@@ -45,7 +46,18 @@ function handleRouteChange() {
             fetchAndDisplayCourses(mainContent);
             break;
         case '#/admin':
-            mainContent.appendChild(document.createElement('sofe-admin-view'));
+            if (adminAccessGranted) {
+                mainContent.appendChild(document.createElement('sofe-admin-view'));
+            } else {
+                const password = prompt("Bitte geben Sie das Admin-Passwort ein:");
+                if (password === "admin123") { // Super secret password
+                    adminAccessGranted = true;
+                    mainContent.appendChild(document.createElement('sofe-admin-view'));
+                } else {
+                    alert("Falsches Passwort!");
+                    window.location.hash = '#/';
+                }
+            }
             break;
         default:
             mainContent.innerHTML = '<p>Seite nicht gefunden.</p>';

@@ -1,9 +1,5 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js';
 import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js';
-import { firebaseConfig } from '../firebase-config.js';
-
-const app = initializeApp(firebaseConfig, 'secondary'); // Use a different app name to avoid conflicts
-const db = getFirestore(app);
+import { db } from '../main.js'; // Import the shared db instance
 
 class SofeAddCourseForm extends HTMLElement {
   constructor() {

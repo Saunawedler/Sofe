@@ -27,17 +27,21 @@
 - **Firestore-Anbindung:** Die Kursdaten werden aus der `activities`-Collection in Firestore geladen und angezeigt.
 - **Seed-Skript:** Beispieldaten wurden zur Demonstration in die Datenbank geladen.
 
+**Version 0.4: Admin-Bereich zur Kursverwaltung**
+- **Client-seitiges Routing:** Eine einfache Routing-Logik implementiert, um zwischen der öffentlichen Ansicht und dem Admin-Bereich (`/#/admin`) zu wechseln.
+- **`<sofe-admin-view>` Komponente:** Eine neue Haupt-Komponente für die Admin-Ansicht wurde erstellt. Diese enthält die Kursliste sowie Verwaltungs-Buttons.
+- **`<sofe-add-course-form>` Komponente:** Eine Formular-Komponente zur Eingabe und Übermittlung von neuen Kursdaten wurde erstellt.
+- **Firestore-Schreibzugriff:** Die Funktion, die die Formulardaten validiert und als neues Dokument in die `activities`-Collection von Firestore schreibt, wurde implementiert.
+- **Navigations-Button:** Ein Button im Header, der zur Admin-Ansicht führt, wurde hinzugefügt.
+
 ---
 
-## 2. Aktueller Plan: Admin-Bereich zur Kursverwaltung
+## 2. Nächster Plan: Passwortschutz für den Admin-Bereich
 
-**Ziel:** Einen passwortgeschützten Admin-Bereich schaffen, um Kursangebote einfach zu verwalten (hinzufügen, bearbeiten, löschen).
+**Ziel:** Einen einfachen Passwortschutz für den Admin-Bereich hinzufügen, um unbefugten Zugriff zu verhindern.
 
 **Schritte:**
 
-1.  **Client-seitiges Routing:** Eine einfache Routing-Logik implementieren, um zwischen der öffentlichen Ansicht und dem Admin-Bereich (`/#/admin`) zu wechseln.
-2.  **`<sofe-admin-view>` Komponente:** Eine neue Haupt-Komponente für die Admin-Ansicht erstellen. Diese wird die bestehende Kursliste sowie neue Verwaltungs-Buttons enthalten.
-3.  **`<sofe-add-course-form>` Komponente:** Eine Formular-Komponente zur Eingabe und Übermittlung von neuen Kursdaten.
-4.  **Firestore-Schreibzugriff:** Implementierung der Funktion, die die Formulardaten validiert und als neues Dokument in die `activities`-Collection von Firestore schreibt.
-5.  **Navigations-Button:** Einen Button im Header hinzufügen, der zur Admin-Ansicht führt.
-6.  **(Optional, Nächster Schritt):** Einen einfachen Passwortschutz für den Admin-Bereich hinzufügen.
+1.  **Passwort-Prompt:** Eine einfache Passwortabfrage implementieren, wenn auf den Admin-Bereich zugegriffen wird.
+2.  **Validierung:** Das eingegebene Passwort mit einem vordefinierten, sicheren Passwort vergleichen.
+3.  **Zugriffskontrolle:** Den Zugriff auf den Admin-Bereich nur bei korrekter Passworteingabe gewähren.
