@@ -1,14 +1,19 @@
+import { themeStyles } from '../theme.js';
+
 class SofeFooter extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.innerHTML = `
+      ${themeStyles}
       <style>
-        :host {
+        footer {
           display: block;
-          padding: 1rem;
-          background-color: #f1f1f1;
+          padding: 2rem;
+          background-color: var(--surface-color);
           text-align: center;
+          border-top: 1px solid var(--border-color);
+          color: var(--text-color-secondary);
         }
       </style>
       <footer>

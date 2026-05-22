@@ -1,13 +1,17 @@
+import { themeStyles } from '../theme.js';
+
 class SofeApp extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: 'open' });
         this.shadowRoot.innerHTML = `
+            ${themeStyles}
             <style>
                 :host {
                     display: flex;
                     flex-direction: column;
                     min-height: 100vh;
+                    background-color: var(--background-color);
                 }
 
                 main {

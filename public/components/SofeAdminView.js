@@ -1,35 +1,33 @@
-
+import { themeStyles } from '../theme.js';
 import './SofeAddCourseForm.js';
 import './SofeCourseList.js';
-import { db } from '../main.js';
-import { collection, getDocs } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js';
 
 class SofeAdminView extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.innerHTML = `
+      ${themeStyles}
       <style>
         :host {
             display: block;
             padding: 2rem;
-            background-color: #f0f2f5;
         }
         .container {
-            background-color: #ffffff;
+            background-color: var(--surface-color);
             padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow-lifted);
             max-width: 800px;
             margin: 0 auto;
             position: relative;
         }
         h2 {
-            color: var(--primary-color, #333);
+            color: var(--primary-color);
             margin-bottom: 1.5rem;
             font-size: 2rem;
             text-align: center;
-            border-bottom: 2px solid var(--primary-color, #333);
+            border-bottom: 2px solid var(--primary-color);
             padding-bottom: 0.5rem;
         }
         #logout-button {
@@ -37,49 +35,42 @@ class SofeAdminView extends HTMLElement {
             top: 1rem;
             right: 1rem;
             padding: 0.5rem 1rem;
-            background-color: var(--color-error, #dc3545);
+            background-color: var(--error-color);
             color: white;
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            z-index: 1001; /* Ensure it's above the sticky header */
+            z-index: 1001;
         }
         #logout-button:hover {
             background-color: #c82333;
+        }
+        hr {
+          border: none;
+          border-top: 1px solid var(--border-color);
+          margin: 3rem 0;
+        }
+        h3 {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
         }
       </style>
       <div class="container">
         <button id="logout-button">Logout</button>
         <h2>Admin-Bereich</h2>
         <sofe-add-course-form></sofe-add-course-form>
-        <hr style="margin: 2rem 0;">
+        <hr>
         <h3>Aktuelle Kurse</h3>
         <sofe-course-list is-admin></sofe-course-list>
       </div>
     `;
   }
 
-  async fetchAndDisplayCourses() {
-      try {
-          const querySnapshot = await getDocs(collection(db, "activities"));
-          const courses = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-          const courseListElement = this.shadowRoot.querySelector('sofe-course-list');
-          courseListElement.setCourses(courses);
-      } catch (error) {
-          console.error("Error fetching courses: ", error);
-      }
-  }
-
   connectedCallback() {
       this.shadowRoot.getElementById('logout-button').addEventListener('click', () => {
           this.dispatchEvent(new CustomEvent('logout', { bubbles: true, composed: true }));
       });
-
-      this.addEventListener('course-added', () => {
-          this.fetchAndDisplayCourses();
-      });
-
-      this.fetchAndDisplayCourses();
   }
 }
 
