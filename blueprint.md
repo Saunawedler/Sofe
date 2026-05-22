@@ -41,20 +41,25 @@
 **Version 0.6: Logout-Funktionalität**
 - **Logout-Button:** Ein "Logout"-Button wurde zur `<sofe-admin-view>` hinzugefügt.
 - **Event-Handling:** Ein `logout`-Event wird ausgelöst. Ein Listener in `main.js` setzt den Zugriffsstatus zurück und leitet den Benutzer zur Startseite weiter.
+- **Bugfix (UI):** Die `z-index` des Logout-Buttons wurde erhöht, um sicherzustellen, dass er nicht von der Kopfzeile verdeckt wird.
 
 **Version 0.7: Feedback und Automatische Aktualisierung im Admin-Bereich**
 - **Integriertes Feedback:** Das Formular zum Hinzufügen von Kursen (`<sofe-add-course-form>`) zeigt nun eine Erfolgs- oder Fehlermeldung nach dem Absenden an.
 - **Automatische Aktualisierung:** Die Admin-Ansicht (`<sofe-admin-view>`) lauscht auf das `course-added`-Event und lädt die Kursliste automatisch neu, sodass neue Kurse sofort sichtbar sind.
 
+**Version 0.8: Kurse löschen**
+- **Löschen-Button:** In der `<sofe-course-item>`-Komponente wurde ein "Löschen"-Button hinzugefügt, der nur für Admins sichtbar ist.
+- **Firestore-Anbindung:** Beim Klick auf den Button wird das entsprechende Dokument aus Firestore gelöscht.
+- **UI-Aktualisierung:** Die Kursliste wird nach dem Löschen sofort aktualisiert.
+- **Sicherheitsabfrage:** Eine Bestätigungsabfrage verhindert versehentliches Löschen.
+
 ---
 
-## 2. Nächster Plan: Kurse löschen
+## 2. Nächster Plan
 
-**Ziel:** Dem Admin die Möglichkeit geben, nicht mehr benötigte Kurse direkt aus der Admin-Ansicht zu löschen.
+Die grundlegende Verwaltungsfunktionalität ist nun implementiert. Was möchten Sie als Nächstes tun? Hier sind einige Vorschläge:
 
-**Schritte:**
-
-1.  **Löschen-Button hinzufügen:** In der `<sofe-course-item>`-Komponente einen "Löschen"-Button für jeden Kurs in der Admin-Ansicht hinzufügen.
-2.  **Firestore-Dokument löschen:** Eine Funktion implementieren, die das entsprechende Dokument aus der `activities`-Collection in Firestore löscht, wenn der Button geklickt wird.
-3.  **UI-Aktualisierung:** Die Ansicht nach dem Löschen automatisch aktualisieren, um den entfernten Kurs aus der Liste zu entfernen.
-4.  **Sicherheitsabfrage:** Eine Bestätigungsabfrage (`confirm`) hinzufügen, um versehentliches Löschen zu verhindern.
+*   **Kurse bearbeiten:** Eine Funktion hinzufügen, um bestehende Kurse zu bearbeiten.
+*   **Detailansicht:** Eine eigene Seite für jeden Kurs, auf der mehr Details angezeigt werden.
+*   **Benutzer-Feedback:** Bewertungen oder Kommentare zu den Kursen ermöglichen.
+*   **Design-Verbesserungen:** Weitere Verfeinerungen am visuellen Design vornehmen.

@@ -42,6 +42,7 @@ class SofeAdminView extends HTMLElement {
             border: none;
             border-radius: 4px;
             cursor: pointer;
+            z-index: 1001; /* Ensure it's above the sticky header */
         }
         #logout-button:hover {
             background-color: #c82333;
