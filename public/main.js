@@ -12,7 +12,8 @@ import './components/SofeHeader.js';
 import './components/SofeFooter.js';
 import './components/SofeCourseList.js';
 import './components/SofeCourseItem.js';
-import './components/SofeAdminView.js'; // Admin-Ansicht importieren
+import './components/SofeAdminView.js';
+import './components/SofeLoginView.js';
 
 const mainContent = document.getElementById('main-content');
 let adminAccessGranted = false; // Flag to track admin access
@@ -49,14 +50,8 @@ function handleRouteChange() {
             if (adminAccessGranted) {
                 mainContent.appendChild(document.createElement('sofe-admin-view'));
             } else {
-                const password = prompt("Bitte geben Sie das Admin-Passwort ein:");
-                if (password === "admin123") { // Super secret password
-                    adminAccessGranted = true;
-                    mainContent.appendChild(document.createElement('sofe-admin-view'));
-                } else {
-                    alert("Falsches Passwort!");
-                    window.location.hash = '#/';
-                }
+                const loginView = document.createElement('sofe-login-view');
+                mainContent.appendChild(loginView);
             }
             break;
         default:
@@ -70,6 +65,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Event Listener für Hash-Änderungen
     window.addEventListener('hashchange', handleRouteChange);
+
+    // Event Listener für den Login-Versuch
+    document.addEventListener('login-attempt', (e) => {
+        const { password } = e.detail;
+        if (password === "admin123") { // Super secret password
+            adminAccessGranted = true;
+            window.location.hash = '#/admin'; // Leite zum Admin-Bereich weiter
+        } else {
+            const loginView = mainContent.querySelector('sofe-login-view');
+            if (loginView) {
+                loginView.displayError("Falsches Passwort!");
+            }
+        }
+    });
+
+    // Event Listener für den Logout
+    document.addEventListener('logout', () => {
+        adminAccessGranted = false;
+        window.location.hash = '#/'; // Leite zur Startseite um
+        console.log("Admin ausgeloggt.");
+    });
 
     // Initialen Route-Aufruf
     handleRouteChange();

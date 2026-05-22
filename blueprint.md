@@ -29,19 +29,32 @@
 
 **Version 0.4: Admin-Bereich zur Kursverwaltung**
 - **Client-seitiges Routing:** Eine einfache Routing-Logik implementiert, um zwischen der öffentlichen Ansicht und dem Admin-Bereich (`/#/admin`) zu wechseln.
-- **`<sofe-admin-view>` Komponente:** Eine neue Haupt-Komponente für die Admin-Ansicht wurde erstellt. Diese enthält die Kursliste sowie Verwaltungs-Buttons.
+- **`<sofe-admin-view>` Komponente:** Eine neue Haupt-Komponente für die Admin-Ansicht wurde erstellt.
 - **`<sofe-add-course-form>` Komponente:** Eine Formular-Komponente zur Eingabe und Übermittlung von neuen Kursdaten wurde erstellt.
 - **Firestore-Schreibzugriff:** Die Funktion, die die Formulardaten validiert und als neues Dokument in die `activities`-Collection von Firestore schreibt, wurde implementiert.
-- **Navigations-Button:** Ein Button im Header, der zur Admin-Ansicht führt, wurde hinzugefügt.
+
+**Version 0.5: Passwortschutz für den Admin-Bereich**
+- **`<sofe-login-view>` Komponente:** Eine neue Web Component wurde erstellt, um eine benutzerfreundliche Anmeldemaske bereitzustellen.
+- **Verbesserte Routing-Logik:** Die `handleRouteChange`-Funktion in `main.js` wurde angepasst, um die Login-Ansicht zu verwenden.
+- **Event-basierte Authentifizierung:** Ein `login-attempt`-Event wird für die Authentifizierung verwendet.
+
+**Version 0.6: Logout-Funktionalität**
+- **Logout-Button:** Ein "Logout"-Button wurde zur `<sofe-admin-view>` hinzugefügt.
+- **Event-Handling:** Ein `logout`-Event wird ausgelöst. Ein Listener in `main.js` setzt den Zugriffsstatus zurück und leitet den Benutzer zur Startseite weiter.
+
+**Version 0.7: Feedback und Automatische Aktualisierung im Admin-Bereich**
+- **Integriertes Feedback:** Das Formular zum Hinzufügen von Kursen (`<sofe-add-course-form>`) zeigt nun eine Erfolgs- oder Fehlermeldung nach dem Absenden an.
+- **Automatische Aktualisierung:** Die Admin-Ansicht (`<sofe-admin-view>`) lauscht auf das `course-added`-Event und lädt die Kursliste automatisch neu, sodass neue Kurse sofort sichtbar sind.
 
 ---
 
-## 2. Nächster Plan: Passwortschutz für den Admin-Bereich
+## 2. Nächster Plan: Kurse löschen
 
-**Ziel:** Einen einfachen Passwortschutz für den Admin-Bereich hinzufügen, um unbefugten Zugriff zu verhindern.
+**Ziel:** Dem Admin die Möglichkeit geben, nicht mehr benötigte Kurse direkt aus der Admin-Ansicht zu löschen.
 
 **Schritte:**
 
-1.  **Passwort-Prompt:** Eine einfache Passwortabfrage implementieren, wenn auf den Admin-Bereich zugegriffen wird.
-2.  **Validierung:** Das eingegebene Passwort mit einem vordefinierten, sicheren Passwort vergleichen.
-3.  **Zugriffskontrolle:** Den Zugriff auf den Admin-Bereich nur bei korrekter Passworteingabe gewähren.
+1.  **Löschen-Button hinzufügen:** In der `<sofe-course-item>`-Komponente einen "Löschen"-Button für jeden Kurs in der Admin-Ansicht hinzufügen.
+2.  **Firestore-Dokument löschen:** Eine Funktion implementieren, die das entsprechende Dokument aus der `activities`-Collection in Firestore löscht, wenn der Button geklickt wird.
+3.  **UI-Aktualisierung:** Die Ansicht nach dem Löschen automatisch aktualisieren, um den entfernten Kurs aus der Liste zu entfernen.
+4.  **Sicherheitsabfrage:** Eine Bestätigungsabfrage (`confirm`) hinzufügen, um versehentliches Löschen zu verhindern.
