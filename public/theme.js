@@ -4,6 +4,8 @@ export const themeStyles = `
 :host {
   --primary-color: #007bff; 
   --primary-color-hover: #0056b3;
+  --secondary-color: #6c757d;
+  --secondary-color-hover: #5a6268;
   --background-color: #f8f9fa; 
   --surface-color: #ffffff; 
   --text-color: #212529; 

@@ -96,10 +96,12 @@ class SofeAddCourseForm extends HTMLElement {
           <input type="time" id="time-to" required>
         </div>
 
-        <div id="additional-dates-container" class="dynamic-item-container">
-          <label>Weitere Termine (Optional)</label>
+        <div class="input-group">
+            <label>Weitere Termine (Optional)</label>
+            <button type="button" id="add-additional-date" class="add-btn">+</button>
         </div>
-        <button type="button" id="add-additional-date" class="add-btn">+</button>
+        <div id="additional-dates-container" class="dynamic-item-container">
+        </div>
 
         <label for="location">Ort</label>
         <select id="location">
@@ -139,13 +141,15 @@ class SofeAddCourseForm extends HTMLElement {
         <label for="cost">Kosten in €</label>
         <input type="number" id="cost" required>
 
-        <div id="items-to-bring-container" class="dynamic-item-container">
+        <div class="input-group">
           <label>Was muss mitgebracht werden? (Optional)</label>
+          <button type="button" id="add-item-to-bring" class="add-btn">+</button>
+        </div>
+        <div id="items-to-bring-container" class="dynamic-item-container">
           <div class="input-group">
             <input type="text" class="item-to-bring" placeholder="z.B. Feste Schuhe">
           </div>
         </div>
-        <button type="button" id="add-item-to-bring" class="add-btn">+</button>
 
         <button type="submit">Programmpunkt hinzufügen</button>
         <div id="feedback"></div>
