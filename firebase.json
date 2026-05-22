@@ -6,6 +6,7 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
+    "site": "sofe-ferienprogramm-neu",
     "public": "public",
     "ignore": [
       "firebase.json",
