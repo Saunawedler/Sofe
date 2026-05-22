@@ -185,8 +185,8 @@ class SofeAddCourseForm extends HTMLElement {
     addItemButton.addEventListener('click', () => {
       const newInputGroup = document.createElement('div');
       newInputGroup.classList.add('input-group');
-      newInputGroup.innerHTML = \`<input type="text" class="item-to-bring" placeholder="Weiterer Gegenstand">_INPUT_GROUP_HERE_
-      <button type="button" class="remove-item-btn">-</button>\`;
+      newInputGroup.innerHTML = `<input type="text" class="item-to-bring" placeholder="Weiterer Gegenstand">
+      <button type="button" class="remove-item-btn">-</button>`;
       itemsToBringContainer.appendChild(newInputGroup);
       newInputGroup.querySelector('.remove-item-btn').addEventListener('click', () => {
         newInputGroup.remove();
