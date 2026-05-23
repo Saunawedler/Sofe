@@ -1,25 +1,21 @@
-# Blueprint: Sommerferienprogramm Verwaltungs-App
+# Anwendungs-Blueprint: Sommerferienprogramm
 
-## 1. Übersicht & Bisherige Entwicklung
-
-**Zweck:** Eine moderne, intuitive Webanwendung zur Verwaltung und Präsentation von Aktivitäten für ein Sommerferienprogramm.
-
-**Technologie-Stack:**
-- **Frontend:** Framework-lose Web Components (HTML, CSS, JavaScript)
-- **Backend:** Google Firebase (Firestore, Hosting)
+Dieses Dokument dient als technische Blaupause und Planungsübersicht für die Entwicklung der Sommerferienprogramm-Anwendung.
 
 ---
 
-### Bisher implementiert
+## 1. Implementierte Features
 
-**Version 0.1: Projekt-Setup & Firebase**
-- Firebase-Projekt (`sofe-ferienprogramm`) mit Hosting und Firestore initialisiert.
-- Firebase SDKs in die App integriert und konfiguriert.
+**Version 0.1: Grundstruktur und Design-System**
+- **Basis-HTML (`index.html`):** Grundlegende HTML5-Struktur.
+- **Web Components:** Einsatz von Web Components zur Erstellung modularer und wiederverwendbarer UI-Elemente.
+- **Modernes CSS:** Verwendung von Baseline-Features wie `:has()`, Container Queries (`@container`), Cascade Layers (`@layer`) und CSS-Variablen für ein flexibles und wartbares Design.
+- **Design-System (`theme.js`):** Definition von globalen Stil-Variablen (Farben, Schriftarten, Abstände), um ein konsistentes Erscheinungsbild zu gewährleisten.
 
-**Version 0.2: UI-Grundstruktur mit Web Components**
-- **`<sofe-app>`:** Hauptkomponente als Anwendungs-Container.
-- **`<sofe-header>` & `<sofe-footer>`:** Komponenten für Kopf- und Fußzeile.
-- **Grundlegendes Design:** Modernes Dark-Theme, responsive Layouts und Typografie.
+**Version 0.2: Firebase-Integration**
+- **Firebase-Setup:** Initialisierung von Firebase (Firestore-Datenbank) im Projekt.
+- **Konfigurations-Handling:** Die Firebase-Konfigurationsdaten werden sicher in `firebase-config.js` verwaltet.
+- **Haupt-Komponente (`<sofe-app>`):** Die zentrale Komponente, die das Routing und die Anzeige der verschiedenen Ansichten (öffentlich vs. Admin) steuert.
 
 **Version 0.3: Anzeige der Kursangebote**
 - **`<sofe-course-list>`:** Zeigt eine Liste von Kursen an.
@@ -33,15 +29,14 @@
 - **`<sofe-add-course-form>` Komponente:** Eine Formular-Komponente zur Eingabe und Übermittlung von neuen Kursdaten wurde erstellt.
 - **Firestore-Schreibzugriff:** Die Funktion, die die Formulardaten validiert und als neues Dokument in die `activities`-Collection von Firestore schreibt, wurde implementiert.
 
-**Version 0.5: Passwortschutz für den Admin-Bereich**
-- **`<sofe-login-view>` Komponente:** Eine neue Web Component wurde erstellt, um eine benutzerfreundliche Anmeldemaske bereitzustellen.
-- **Verbesserte Routing-Logik:** Die `handleRouteChange`-Funktion in `main.js` wurde angepasst, um die Login-Ansicht zu verwenden.
-- **Event-basierte Authentifizierung:** Ein `login-attempt`-Event wird für die Authentifizierung verwendet.
+**Version 0.5: Authentifizierung**
+- **Login-Ansicht (`<sofe-login-view>`):** Eine einfache Oberfläche für die Benutzeranmeldung wurde erstellt.
+- **Firebase Auth:** Die Firebase-Authentifizierung wurde integriert, um den Zugriff auf den Admin-Bereich zu schützen.
+- **Sitzungsmanagement:** Der Anmeldestatus wird überprüft und der Benutzer bei Bedarf zum Login weitergeleitet.
 
-**Version 0.6: Logout-Funktionalität**
-- **Logout-Button:** Ein "Logout"-Button wurde zur `<sofe-admin-view>` hinzugefügt.
-- **Event-Handling:** Ein `logout`-Event wird ausgelöst. Ein Listener in `main.js` setzt den Zugriffsstatus zurück und leitet den Benutzer zur Startseite weiter.
-- **Bugfix (UI):** Die `z-index` des Logout-Buttons wurde erhöht, um sicherzustellen, dass er nicht von der Kopfzeile verdeckt wird.
+**Version 0.6: Visuelle und funktionale Verbesserungen**
+- **Header und Footer:** Die Komponenten `<sofe-header>` und `<sofe-footer>` wurden hinzugefügt, um eine konsistente Navigation und einen einheitlichen Abschluss der Seite zu gewährleisten.
+- **Dynamische Buttons:** Die Sichtbarkeit der Login- und Logout-Buttons wird je nach Anmeldestatus des Benutzers gesteuert.
 
 **Version 0.7: Feedback und Automatische Aktualisierung im Admin-Bereich**
 - **Integriertes Feedback:** Das Formular zum Hinzufügen von Kursen (`<sofe-add-course-form>`) zeigt nun eine Erfolgs- oder Fehlermeldung nach dem Absenden an.
@@ -57,9 +52,18 @@
 
 ## 2. Nächster Plan
 
-Die grundlegende Verwaltungsfunktionalität ist nun implementiert. Was möchten Sie als Nächstes tun? Hier sind einige Vorschläge:
+**Version 0.9: Kursdetails ansehen und bearbeiten**
 
-*   **Kurse bearbeiten:** Eine Funktion hinzufügen, um bestehende Kurse zu bearbeiten.
-*   **Detailansicht:** Eine eigene Seite für jeden Kurs, auf der mehr Details angezeigt werden.
-*   **Benutzer-Feedback:** Bewertungen oder Kommentare zu den Kursen ermöglichen.
-*   **Design-Verbesserungen:** Weitere Verfeinerungen am visuellen Design vornehmen.
+- **Ziel:** Administratoren die Möglichkeit geben, die vollständigen Details eines Kurses einzusehen und direkt zu bearbeiten.
+
+- **Schritte:**
+  1.  **"Bearbeiten"-Button:** Ein "Bearbeiten"-Button wird zur `<sofe-course-item>`-Komponente hinzugefügt. Er ist nur im Admin-Modus sichtbar.
+  2.  **Event auslösen:** Beim Klick auf den Button wird ein `edit-course-requested`-Event mit der ID des Kurses ausgelöst.
+  3.  **Bearbeitungs-Modal erstellen (`<sofe-edit-course-modal>`):**
+      - Eine neue Komponente wird erstellt, die ein modales Fenster anzeigt.
+      - Das Modal enthält ein Formular, das dem zum Hinzufügen von Kursen ähnelt, aber mit den Daten des ausgewählten Kurses vorausgefüllt ist.
+  4.  **Daten in Modal laden:** Die `<sofe-admin-view>` fängt das Event ab, lädt die vollständigen Kursdaten aus Firestore und übergibt sie an das Modal.
+  5.  **Änderungen speichern:**
+      - Ein "Speichern"-Button im Modal aktualisiert das entsprechende Dokument in Firestore mit den neuen Daten.
+      - Nach erfolgreicher Aktualisierung wird ein `course-updated`-Event ausgelöst.
+  6.  **Ansicht aktualisieren:** Die `<sofe-admin-view>` fängt das `course-updated`-Event, schließt das Modal und weist die Kursliste an, sich neu zu laden, um die Änderungen sofort anzuzeigen.

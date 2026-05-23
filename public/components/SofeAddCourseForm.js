@@ -17,7 +17,7 @@ class SofeAddCourseForm extends HTMLElement {
         label {
             font-weight: bold;
             color: var(--text-color);
-            margin-bottom: -0.8rem;
+            margin-bottom: -0.8rem; /* Problematic general style */
         }
         input, textarea, select {
             padding: 0.8rem;
@@ -50,6 +50,14 @@ class SofeAddCourseForm extends HTMLElement {
           display: flex;
           gap: 1rem;
           align-items: center;
+        }
+        /* Correctly align items in the groups with buttons */
+        .input-group.space-between {
+            justify-content: space-between;
+        }
+        /* Override the negative margin for labels inside any input group */
+        .input-group label {
+            margin-bottom: 0;
         }
         .input-group input, .input-group select {
           width: 100%;
@@ -96,7 +104,7 @@ class SofeAddCourseForm extends HTMLElement {
           <input type="time" id="time-to" required>
         </div>
 
-        <div class="input-group">
+        <div class="input-group space-between">
             <label>Weitere Termine (Optional)</label>
             <button type="button" id="add-additional-date" class="add-btn">+</button>
         </div>
@@ -141,7 +149,7 @@ class SofeAddCourseForm extends HTMLElement {
         <label for="cost">Kosten in €</label>
         <input type="number" id="cost" required>
 
-        <div class="input-group">
+        <div class="input-group space-between">
           <label>Was muss mitgebracht werden? (Optional)</label>
           <button type="button" id="add-item-to-bring" class="add-btn">+</button>
         </div>
